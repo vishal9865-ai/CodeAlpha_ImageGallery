@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Responsive Image Gallery</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Image Gallery</h1>
+      <p class="lead">Responsive gallery with filters, hover effects, and lightbox navigation.</p>
+    </div>
+    <div class="controls" aria-hidden="false">
+      <div class="tags" role="tablist" aria-label="Filter images by category">
+        <button class="btn active" data-filter="all">All</button>
+        <button class="btn" data-filter="nature">Nature</button>
+        <button class="btn" data-filter="city">City</button>
+        <button class="btn" data-filter="people">People</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;margin-left:12px">
+        <select id="filterStyle" class="btn" aria-label="Choose image style">
+          <option value="none">Normal</option>
+          <option value="grayscale">Grayscale</option>
+          <option value="sepia">Sepia</option>
+        </select>
+        <button id="shuffleBtn" class="btn" title="Shuffle images">Shuffle</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="gallery" id="gallery">
+      <article class="card" data-cat="nature" data-index="0" tabindex="0" aria-label="Open image: Forest">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200&q=60&auto=format&fit=crop" alt="Forest landscape">
+        <div class="meta">Nature — Forest</div>
+      </article>
+
+      <article class="card" data-cat="city" data-index="1" tabindex="0" aria-label="Open image: City at night">
+        <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?w=1200&q=60&auto=format&fit=crop" alt="City skyline night">
+        <div class="meta">City — Night</div>
+      </article>
+
+      <article class="card" data-cat="people" data-index="2" tabindex="0" aria-label="Open image: Portrait">
+        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1200&q=60&auto=format&fit=crop" alt="Portrait smiling person">
+        <div class="meta">People — Portrait</div>
+      </article>
+
+      <article class="card" data-cat="nature" data-index="3" tabindex="0" aria-label="Open image: Mountain">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?crop=entropy&w=1200&q=60&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Mountain range">
+        <div class="meta">Nature — Mountain</div>
+      </article>
+
+      <article class="card" data-cat="city" data-index="4" tabindex="0" aria-label="Open image: Street">
+        <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=1200&q=60&auto=format&fit=crop" alt="Busy street">
+        <div class="meta">City — Street</div>
+      </article>
+
+      <article class="card" data-cat="people" data-index="5" tabindex="0" aria-label="Open image: Group">
+        <img src="https://images.unsplash.com/photo-1524503033411-c9566986fc8f?w=1200&q=60&auto=format&fit=crop" alt="Friends group">
+        <div class="meta">People — Friends</div>
+      </article>
+
+      <article class="card" data-cat="nature" data-index="6" tabindex="0" aria-label="Open image: Lake">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?ixlib=rb-4.0.3&w=1200&q=60&auto=format&fit=crop" alt="Calm lake">
+        <div class="meta">Nature — Lake</div>
+      </article>
+
+      <article class="card" data-cat="city" data-index="7" tabindex="0" aria-label="Open image: Bridge">
+        <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&w=1200&q=60&auto=format&fit=crop" alt="Bridge architecture">
+        <div class="meta">City — Bridge</div>
+      </article>
+    </section>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="lightbox-content" role="document">
+        <button class="nav-btn prev" id="prevBtn" aria-label="Previous image">◀</button>
+        <img id="lightboxImg" src="" alt="">
+        <button class="nav-btn next" id="nextBtn" aria-label="Next image">▶</button>
+        <button class="btn close" id="closeBtn" aria-label="Close (Esc)">✕</button>
+      </div>
+    </div>
+
+    <div class="thumbs" id="thumbs" aria-hidden="true"></div>
+  </main>
+
+  <footer>
+    Tip: Use arrow keys ← → to navigate and Esc to close the lightbox.
+  </footer>
+
+  <script src="gallery.js"></script>
+</body>
+</html>
